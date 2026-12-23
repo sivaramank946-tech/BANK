@@ -28,10 +28,10 @@ def home(Gender, Married, Dependents, Education, Self_Employed,
     try:
         p = [
             1 if Gender.casefold() == "male" else 0,
-            0 if Married.casefold() == "yes" else 1,
+            1 if Married.casefold() == "yes" else 0,
             int(Dependents),
             0 if Education.casefold() == "graduate" else 1,
-            0 if Self_Employed.casefold() == "yes" else 1,
+            1 if Self_Employed.casefold() == "yes" else 0,
         ]
 
         scaled = scaler.transform([[ApplicantIncome, CoapplicantIncome, LoanAmount]])
@@ -45,7 +45,7 @@ def home(Gender, Married, Dependents, Education, Self_Employed,
 
         return jsonify({
             "result": "HURRAY!!! ELIGIBLE FOR LOAN"
-            if predict[0] == 0
+            if predict[0] == 1
             else "OOPS!!! NOT ELIGIBLE FOR LOAN"
         })
     except Exception as e:
